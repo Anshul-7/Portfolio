@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshul Nagar - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #110b2c, #29477c);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nava {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .navbar-brand {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #ff9800 !important;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: #fff !important;
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar-nav a {
+            text-decoration: none;
+            color: #fff;
+            padding: 10px 15px;
+            transition: background 0.3s ease, color 0.3s ease;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        .navbar-nav a:hover {
+            background: #ff9800;
+            color: #110b2c;
+        }
+
+        .navbar-toggler {
+            display: none;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            font-size: 2em;
+            color: #fff;
+            padding: 5px 10px;
+        }
+
+        .hero-section {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 80vh; /* Ensure hero section takes enough height */
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            gap: 40px;
+        }
+
+        .heading {
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .heading h1 {
+            font-size: 3.5em;
+            text-shadow: 5px 5px 13px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            line-height: 1.2;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .heading h3 {
+            font-size: 2.2em;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+            color: #b0c4de;
+            margin-top: 0;
+        }
+
+        .hero-image { /* Renamed for clarity */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15%; /* Kept your 15% border-radius here */
+            box-shadow: 0 0 40px rgba(255, 165, 0, 0.8), 0 0 80px rgba(255, 165, 0, 0.4);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        /* --- About Section Styling --- */
+        .about-section {
+            background: rgba(0, 0, 0, 0.5); /* Slightly darker background for contrast */
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 40px auto; /* Margin to separate from hero section */
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column; /* Stack on mobile */
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column; /* Stack on mobile */
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .about-text {
+            flex: 1; /* Allows text to take available space */
+            max-width: 700px;
+            text-align: left; /* Align text to left */
+        }
+
+        .about-text h3 {
+            color: #ff9800;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .about-text h1 {
+            font-size: 3em;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 350px; /* Control max width of about image */
+            height: auto;
+            border-radius: 10px; /* Slightly rounded corners for a professional look */
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+            object-fit: cover; /* Ensures image covers area without distorting */
+        }
+
+        /* --- Skills Section Styling --- */
+        .skills-section {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .skills-section h3 {
+            color: #ff9800;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .skills-section h1 {
+            font-size: 3em;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns for desktop */
+            gap: 30px;
+            justify-content: center;
+            align-items: start;
+        }
+
+        .skill-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, background 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 165, 0, 0.15);
+        }
+
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #ff9800;
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.7);
+        }
+
+        .skill-box p {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #fff;
+            margin: 0;
+        }
+
+        /* --- Contact Section Styling --- */
+        .contact-section {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .contact-section h1 {
+            font-size: 3em;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Default to 2 columns for wider screens */
+            gap: 25px; /* Space between contact boxes */
+            justify-content: center;
+            max-width: 700px; /* Adjusted max-width to better fit two columns */
+            margin: 0 auto; /* Center the grid */
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center; /* Align icon and text horizontally */
+            gap: 20px; /* Space between icon and text */
+            text-decoration: none; /* Remove underline from link */
+            color: #fff; /* Default text color */
+            transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .contact-box:hover {
+            transform: translateY(-5px); /* Subtle lift */
+            background: rgba(255, 165, 0, 0.15); /* Orange tint on hover */
+            color: #ff9800; /* Change text color on hover */
+        }
+
+        .contact-box i {
+            font-size: 2.5em; /* Size of the Font Awesome icon */
+            color: #ff9800; /* Orange color for icons */
+            width: 40px; /* Fixed width for icon to keep alignment */
+            text-align: center;
+        }
+
+        .contact-box span { /* Use span for text within contact-box */
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        /* --- Message Section Styling --- */
+        .message-section {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .message-section h1 {
+            font-size: 3em;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .msg-form { /* Renamed from msg-box to msg-form for clarity */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .msg-form input[type="text"],
+        .msg-form input[type="email"], /* Changed from type="gmail" */
+        .msg-form input[type="tel"],
+        .msg-form textarea { /* Changed last input to textarea for message */
+            padding: 15px;
+            border: 1px solid rgba(255, 152, 0, 0.5);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .msg-form input[type="text"]::placeholder,
+        .msg-form input[type="email"]::placeholder,
+        .msg-form input[type="tel"]::placeholder,
+        .msg-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .msg-form input[type="text"]:focus,
+        .msg-form input[type="email"]:focus,
+        .msg-form input[type="tel"]:focus,
+        .msg-form textarea:focus {
+            border-color: #ff9800;
+            box-shadow: 0 0 10px rgba(255, 152, 0, 0.6);
+        }
+
+        .msg-form textarea {
+            min-height: 120px; /* Make textarea taller */
+            resize: vertical; /* Allow vertical resizing */
+        }
+
+        .msg-form button {
+            background-color: #ff9800;
+            color: #110b2c;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .msg-form button:hover {
+            background-color: #ff5722;
+            transform: translateY(-2px);
+        }
+
+        /* --- Custom Modal Message Box Styling --- */
+        .custom-modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1001; /* Sit on top, above nava */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.8); /* Darker overlay */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px); /* Frosted glass effect */
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .custom-modal-content {
+            background: linear-gradient(135deg, #1f1440, #365d9e); /* Gradient background */
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #ff9800;
+            width: 90%;
+            max-width: 450px; /* Slightly smaller for message boxes */
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 165, 0, 0.4);
+            text-align: center;
+            animation: fadeInScale 0.3s ease-out forwards; /* Entry animation */
+            position: relative;
+        }
+
+        .custom-modal-content h2 {
+            color: #ff9800;
+            font-size: 2em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+        }
+
+        .custom-modal-content p {
+            color: #e0e0e0;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .custom-modal-content button {
+            background-color: #ff9800;
+            color: #110b2c;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .custom-modal-content button:hover {
+            background-color: #ff5722;
+            transform: translateY(-2px);
+        }
+
+        .custom-modal-close-btn {
+            color: #fff;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .custom-modal-close-btn:hover {
+            color: #ff9800;
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* --- Footer Styling --- */
+        .footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px 20px;
+            margin-top: 60px; /* Space from the last section */
+            text-align: center;
+            border-top: 1px solid rgba(255, 152, 0, 0.3);
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer p {
+            font-size: 1em;
+            color: #b0c4de;
+            margin-bottom: 15px;
+        }
+
+        .footer-social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .footer-social-links a {
+            color: #fff;
+            font-size: 1.8em;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-social-links a:hover {
+            color: #ff9800;
+            transform: translateY(-3px) scale(1.1);
+        }
+
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (min-width: 768px) {
+            .hero-content {
+                flex-direction: row;
+                text-align: left;
+            }
+
+            .heading {
+                width: 50%;
+                text-align: left;
+            }
+
+            .hero-image {
+                width: 50%;
+                order: 2; /* Put hero image on the right */
+            }
+
+            .about-section {
+                text-align: left; /* Align text left for larger screens */
+            }
+
+            .about-content {
+                flex-direction: row; /* Layout image and text in a row */
+            }
+
+            .about-image {
+                order: 1; /* Place image on the left */
+            }
+
+            .about-text {
+                order: 2; /* Place text on the right */
+            }
+        }
+
+        /* Tablet Layout (2 columns for skills, maybe 1 for contact or wider) */
+        @media (max-width: 992px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns for skills on tablets */
+            }
+            /* Contact grid will default to 2 columns here as well since it's above 576px */
+        }
+
+        /* Mobile Layout (1 column for all sections) */
+        @media (max-width: 576px) {
+            .navbar-nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                position: absolute;
+                top: 60px;
+                left: 0;
+                padding: 10px 0;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+                border-radius: 0 0 8px 8px;
+            }
+
+            .navbar-nav.active {
+                display: flex;
+            }
+
+            .navbar-nav a {
+                text-align: center;
+                padding: 15px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .navbar-nav a:last-child {
+                border-bottom: none;
+            }
+
+            .navbar-toggler {
+                display: block;
+            }
+
+            .heading h1 {
+                font-size: 2.5em;
+            }
+
+            .heading h3 {
+                font-size: 1.5em;
+            }
+
+            .about-text h1 {
+                font-size: 2.2em;
+            }
+
+            .about-text h3 {
+                font-size: 1.2em;
+            }
+
+            .skills-section h1,
+            .contact-section h1,
+            .message-section h1 { /* Apply for message too */
+                font-size: 2.2em;
+            }
+
+            .skills-grid,
+            .contact-grid,
+            .msg-form { /* Both grids and form become 1 column */
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nava">
+        <nav class="navbar">
+            <a class="navbar-brand" href="#">Anshul's Portfolio</a>
+            <button class="navbar-toggler" onclick="toggleNavbar()">☰</button>
+            <div class="navbar-nav" id="navbarNav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+                <a href="#message">Message</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="hero-section" id="home">
+        <div class="hero-content">
+            <div class="heading">
+                <h1>Hello, I am Anshul Nagar</h1>
+                <h3>Full Stack Java Developer</h3>
+            </div>
+            <div class="hero-image">
+                <img src="about.png" alt="Anshul Nagar Profile Picture">
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section" id="about">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="WhatsApp Image 2025-03-08 at 21.19.12_5280691f.jpg" alt="About Anshul Nagar">
+            </div>
+            <div class="about-text">
+                <h3>My Intro</h3>
+                <h1>About Me</h1>
+                <p>I'm a B.Tech Computer Science Engineer and a Full Stack Java Developer.
+                   I have practical experience in JAVA,
+                   OOPs, and web development using foundational technologies like HTML, CSS, JavaScript, and MySQL.
+                </p>
+                <p>I'm a fast learner, self-motivated, and always eager to explore new technologies and challenges. Outside of academics and
+                   coding, I enjoy playing cricket, listening to music, working out, and traveling. These activities help me stay
+                   balanced and bring a fresh perspective to my problem-solving approach.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="skills-section" id="skills">
+        <h3>My Expertise</h3>
+        <h1>My Skills</h1>
+        <div class="skills-grid">
+            <div class="skill-box">
+                <img src="java.png" alt="Java Icon" class="skill-icon">
+                <p>Java</p>
+            </div>
+            <div class="skill-box">
+                <img src="spring boot.png" alt="Spring Boot Icon" class="skill-icon">
+                <p>Spring Boot</p>
+            </div>
+            <div class="skill-box">
+                <img src="c++.png" alt="C++ Icon" class="skill-icon">
+                <p>C++</p>
+            </div>
+            <div class="skill-box">
+                <img src="html.jpg" alt="HTML/CSS/JS Icon" class="skill-icon">
+                <p>HTML/CSS/JS</p>
+            </div>
+            <div class="skill-box">
+                <img src="sql.png" alt="MySQL Icon" class="skill-icon">
+                <p>MySQL</p>
+            </div>
+            <div class="skill-box">
+                <img src="bootstrap.jpg" alt="Bootstrap Icon" class="skill-icon">
+                <p>Bootstrap</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-section" id="contact">
+        <h1>Contact Me</h1>
+        <div class="contact-grid">
+            <a href="http://www.linkedin.com/in/anshul-nagar-4a727a295" target="_blank" class="contact-box">
+                <i class="fab fa-linkedin"></i>
+                <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/Anshul-7" target="_blank" class="contact-box">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+            </a>
+            <a href="https://www.instagram.com/anshulll_7777" target="_blank" class="contact-box">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="mailto:nanshul013@gmail.com" class="contact-box">
+                <i class="fas fa-envelope"></i>
+                <span>Email</span>
+            </a>
+            <a href="tel:+919343781281" class="contact-box">
+                <i class="fas fa-phone"></i>
+                <span>Call Me</span>
+            </a>
+            <a href="https://wa.me/919343781281" target="_blank" class="contact-box">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="message-section" id="message">
+        <h1>Send Me a Message</h1>
+        <form class="msg-form" id="contactForm"> <input
+                type="text"
+                id="fullName"
+                placeholder="Full Name"
+                required
+            />
+            <input
+                type="email" id="email"
+                placeholder="Your Email"
+                required
+            />
+            <input
+                type="tel"
+                id="mobileNumber"
+                placeholder="Contact Number (Optional)"
+            />
+            <textarea
+                id="messageContent" placeholder="Your Message"
+                rows="5" required
+            ></textarea>
+            <button type="submit">Send Message</button> </form>
+    </div>
+
+    <div id="customMessageBox" class="custom-modal">
+        <div class="custom-modal-content">
+            <span class="custom-modal-close-btn" onclick="closeCustomMessageBox()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalMessage"></p>
+            <button onclick="closeCustomMessageBox()">OK</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Anshul Nagar. All rights reserved.</p>
+        <div class="footer-social-links">
+            <a href="http://www.linkedin.com/in/anshul-nagar-4a727a295" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/Anshul-7" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.instagram.com/anshulll_7777" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="mailto:nanshul013@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://wa.me/919343781281" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleNavbar() {
+            const navbarNav = document.getElementById('navbarNav');
+            navbarNav.classList.toggle('active');
+        }
+
+        // Custom Message Box JavaScript
+        const customMessageBox = document.getElementById('customMessageBox');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const contactForm = document.getElementById('contactForm');
+
+        function openCustomMessageBox(title, message) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            customMessageBox.style.display = 'flex'; // Use flex to center content
+        }
+
+        function closeCustomMessageBox() {
+            customMessageBox.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == customMessageBox) {
+                closeCustomMessageBox();
+            }
+        }
+
+        // Handle form submission
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const mobileNumber = document.getElementById('mobileNumber').value;
+            const messageContent = document.getElementById('messageContent').value;
+
+            // Simple validation (can be expanded)
+            if (!fullName || !email || !messageContent) {
+                openCustomMessageBox('Error!', 'Please fill in all required fields (Full Name, Email, Message).');
+                return;
+            }
+
+            // In a real application, you would send this data to a server here.
+            // For this example, we'll just simulate success and show the message.
+            console.log('--- Message Details ---');
+            console.log('Full Name:', fullName);
+            console.log('Email:', email);
+            console.log('Mobile Number:', mobileNumber);
+            console.log('Message:', messageContent);
+            console.log('-----------------------');
+
+            openCustomMessageBox('Message Sent!', 'Thank you for your message, ' + fullName + '! I will get back to you soon.');
+
+            // Optionally, clear the form fields after successful submission
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
